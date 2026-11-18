@@ -100,12 +100,15 @@ namespace PitCrewCompiler.DataInserters
         private void Repack()
         {
             int packageVersion = 5;
+            int packagePlatform = 1;
 
             if (ModFiles.Count > 0)
+            {
                 packageVersion = ModFiles[0].ParentMod.ParentInstance.PackageVersion;
+                packagePlatform = ModFiles[0].ParentMod.ParentInstance.PackagePlatform;
+            }
 
-
-            BigFileUtil.RepackBigFile(FileUtil.GetTempFolder("startup_temp"), Path.Combine(FileUtil.GetTempFolder("startup_temp"), "startup.fat"), "PitCrew", packageVersion);
+            BigFileUtil.RepackBigFile(FileUtil.GetTempFolder("startup_temp"), Path.Combine(FileUtil.GetTempFolder("startup_temp"), "startup.fat"), "PitCrew", packageVersion, packagePlatform);
 
             /*Reason we don't write into the file directly is for some reason when readonly gets turned off it takes ~4 seconds longer.
               Maybe there is a fix for this odd occurence, i'm not sure.*/

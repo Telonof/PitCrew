@@ -19,15 +19,22 @@ namespace PitCrew.ViewModels
 
         private readonly bool Pack;
 
-        private readonly int PackageVersion;
+        private readonly int PackageVersion = 5;
+        
+        private readonly int PackagePlatform = 1;
 
-        private readonly InstanceGUI Instance;
+        private readonly InstanceGUI? Instance;
 
-        public BigFileWindowViewModel(InstanceGUI instance, int packageVersion, bool pack = false)
+        public BigFileWindowViewModel(InstanceGUI? instance, bool pack = false)
         {
             Pack = pack;
-            PackageVersion = packageVersion;
             Instance = instance;
+
+            if (Instance != null)
+            {
+                PackageVersion = Instance.BaseModel.PackageVersion;
+                PackagePlatform = Instance.BaseModel.PackagePlatform;
+            }
 
             if (pack)
                 UI.PackSettings();
@@ -77,7 +84,7 @@ namespace PitCrew.ViewModels
             if (Pack)
             {
                 Service.WindowManager.ShowDialog(this, waitPrompt);
-                await Task.Run(() => BigFileUtil.RepackBigFile(FolderText, FileText, AuthorText, PackageVersion, Compression));
+                await Task.Run(() => BigFileUtil.RepackBigFile(FolderText, FileText, AuthorText, PackageVersion, PackagePlatform, Compression));
                 Service.WindowManager.CloseWindow(waitPrompt);
 
                 await Service.WindowManager.ShowDialog(this, new MessageBoxViewModel(string.Format(Translatable.Get("bigfile.pack-success"), FileText)));

@@ -63,6 +63,17 @@ namespace PitCrewCommon.Utilities
 
             return 5;
         }
+        
+        public static int GetPackagePlatform(string dir)
+        {
+            if (File.Exists(Path.Combine(dir, "eboot.bin")))
+                return 5;
+            
+            if (File.Exists(Path.Combine(dir, "default.xex")))
+                return 2;
+
+            return 1;
+        }
 
         public static string FormatVersion(string version = Constants.VERSION)
         {

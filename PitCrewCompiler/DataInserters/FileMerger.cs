@@ -21,8 +21,10 @@ namespace PitCrewCompiler.DataInserters
 
         public FileMerger(string gameDirectory, List<ModFile> xmlFiles, HashSet<string> modIds)
         {
-            GameDirectory = gameDirectory;
             string gameRootPath = FileUtil.GetParentDir(gameDirectory);
+            int packagePlatform = 1;
+            
+            GameDirectory = gameDirectory;
             ServerBinaryLocation = Path.Combine(gameRootPath, Constants.SERVER_DATA_FILE);
             PackageVersion = File.Exists(Path.Combine(gameRootPath, Constants.OODLE_FILE)) ? 6 : 5;
 
@@ -43,6 +45,8 @@ namespace PitCrewCompiler.DataInserters
                 return;
             }
 
+            packagePlatform = xmlFiles.First().ParentMod.ParentInstance.PackagePlatform;
+
             //Figure out where each file is trying to merge.
             foreach (ModFile modFile in xmlFiles)
             {
@@ -62,7 +66,7 @@ namespace PitCrewCompiler.DataInserters
                 FileUtil.CheckAndDeleteFile(item);
             }
 
-            BigFileUtil.RepackBigFile(FileUtil.GetTempFolder(Constants.MERGING_FOLDER), Path.Combine(gameDirectory, OutputFile), "PitCrew", PackageVersion);
+            BigFileUtil.RepackBigFile(FileUtil.GetTempFolder(Constants.MERGING_FOLDER), Path.Combine(gameDirectory, OutputFile), "PitCrew", PackageVersion, packagePlatform);
             FileUtil.CheckAndDeleteFolder(FileUtil.GetTempFolder(Constants.MERGING_FOLDER));
         }
 

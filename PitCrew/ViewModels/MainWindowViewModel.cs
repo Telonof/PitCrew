@@ -516,11 +516,7 @@ namespace PitCrew.ViewModels
 
         public void BigFileWindow(string pack)
         {
-            int version = 5;
-            if (LoadedInstance != null)
-                version = LoadedInstance.BaseModel.PackageVersion;
-
-            Service.WindowManager.Show(new BigFileWindowViewModel(LoadedInstance, version, pack.Equals("pack")));
+            Service.WindowManager.Show(new BigFileWindowViewModel(LoadedInstance, pack.Equals("pack")));
         }
 
         partial void OnSelectedItemChanged(ObservableObject value)

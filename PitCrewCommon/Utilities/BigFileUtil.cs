@@ -92,14 +92,21 @@ namespace PitCrewCommon.Utilities
             }
         }
 
-        public static void RepackBigFile(string inputFolder, string outputFatFile, string? author = null, int packageVersion = 5, bool compress = true)
+        public static void RepackBigFile(string inputFolder, string outputFatFile, string? author = null, int packageVersion = 5, int packagePlatform = 1, bool compress = true)
         {
             inputFolder = inputFolder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
             byte[]? authorHex = null;
             SortedDictionary<ulong, PendingEntry> pendingEntries = [];
             int byteIndex = 0;
+            
             if (!string.IsNullOrWhiteSpace(author))
                 authorHex = Encoding.UTF8.GetBytes(author);
+
+            if (packagePlatform > 5)
+                packagePlatform = 1;
+
+            if (packagePlatform > 2)
+                compress = false;
 
             //Get all files in folder and get their names in CRC64 format.
             foreach (string path in Directory.GetFiles(inputFolder, "*", SearchOption.AllDirectories))
@@ -145,7 +152,7 @@ namespace PitCrewCommon.Utilities
             var fat = new BigFile
             {
                 Version = packageVersion,
-                Platform = Big.Platform.PC,
+                Platform = (Platform)packagePlatform,
                 Unknown74 = 0
             };
 

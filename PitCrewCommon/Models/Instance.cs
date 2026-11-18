@@ -8,6 +8,7 @@ namespace PitCrewCommon.Models
     {
         public string Location { get; set; }
         public int PackageVersion { get; set; }
+        public int PackagePlatform { get; set; }
         public List<Group> Groups { get; set; } = [];
         public bool IsCLI { get; set; }
 
@@ -46,10 +47,14 @@ namespace PitCrewCommon.Models
             if (document.Root.Attribute("packageversion") == null || !int.TryParse(document.Root.Attribute("packageversion").Value, out int packageVersion))
                 packageVersion = ManifestUtil.GetPackageVersion(root);
 
+            if (document.Root.Attribute("packageplatform") == null || !int.TryParse(document.Root.Attribute("packageplatform").Value, out int packagePlatform))
+                packagePlatform = ManifestUtil.GetPackagePlatform(root);
+
             if (packageVersion != 5 && packageVersion != 6)
                 packageVersion = ManifestUtil.GetPackageVersion(root);
 
             PackageVersion = packageVersion;
+            PackagePlatform = packagePlatform;
 
             foreach (XElement groupElement in document.Root.Elements("group"))
             {
@@ -75,6 +80,7 @@ namespace PitCrewCommon.Models
             //Root instance with server attribute
             XElement rootElement =  new XElement("instance");
             rootElement.SetAttributeValue("packageversion", PackageVersion);
+            rootElement.SetAttributeValue("packageplatform", PackagePlatform);
 
             foreach (Group group in Groups)
             {
