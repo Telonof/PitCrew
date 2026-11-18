@@ -18,13 +18,13 @@ namespace PitCrewCommon.Models
 
         public int LoadFromXML(bool cli = false)
         {
-            string root = FileUtil.GetParentDir(GetDirectory());
-
             if (!Directory.Exists(GetDirectory()))
             {
                 Logger.Error(212, Translatable.Get("instances.invalid-manifest"));
                 return 212;
             }
+            
+            string root = FileUtil.GetParentDir(GetDirectory());
             
             if (!File.Exists(Location) || new FileInfo(Location).Length < 1)
                 GenerateDummy();
