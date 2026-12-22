@@ -402,6 +402,7 @@ namespace PitCrew.ViewModels
                     existingMod.Name = modGUI.Name;
                     existingMod.Author = modGUI.Author;
                     existingMod.Description = modGUI.Description;
+                    existingMod.Version = modGUI.Version;
                     
                     if (modGUI.BaseModel.Metadata.MwsId != -1)
                         existingMod.BaseModel.Metadata.MwsId = modGUI.BaseModel.Metadata.MwsId;
