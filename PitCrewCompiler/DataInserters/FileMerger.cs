@@ -15,7 +15,7 @@ namespace PitCrewCompiler.DataInserters
 
         private readonly string OutputFile = "mods/PitCrewBase.fat";
         private readonly string GameDirectory, ServerBinaryLocation;
-
+        
         private bool ServerDataUsed { get; set; } = false;
         private int PackageVersion { get; }
 
@@ -65,6 +65,11 @@ namespace PitCrewCompiler.DataInserters
 
                 FileUtil.CheckAndDeleteFile(item);
             }
+
+            //Copy server binary location to local cilent (so long as local client is not in use, gives parity to both server to client)
+            string serverBinaryPath = Path.Combine(FileUtil.GetTempFolder(Constants.MERGING_FOLDER), Constants.SERVER_DATA_FILE);
+            if (ServerDataUsed && !File.Exists(serverBinaryPath))
+                File.Copy(ServerBinaryLocation, serverBinaryPath, true);
 
             BigFileUtil.RepackBigFile(FileUtil.GetTempFolder(Constants.MERGING_FOLDER), Path.Combine(gameDirectory, OutputFile), "PitCrew", PackageVersion, packagePlatform);
             FileUtil.CheckAndDeleteFolder(FileUtil.GetTempFolder(Constants.MERGING_FOLDER));
