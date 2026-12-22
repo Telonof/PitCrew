@@ -47,6 +47,9 @@ namespace PitCrew.Models
             string fullLocationPath = Path.Combine(BaseModel.ParentMod.ParentInstance.GetDirectory(), Location);
             UserVariables.Clear();
 
+            if (!File.Exists(fullLocationPath))
+                return;
+
             XDocument doc = XDocument.Load(fullLocationPath);
             if (doc.Root.Element("variables") == null)
                 return;
