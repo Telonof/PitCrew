@@ -110,4 +110,15 @@
             <object depth="1" />
         </object>
     </delete>
+
+    <!--test empty adds-->
+    <add depth="root">
+        <object name="Entity">
+            <field name="ID" type="BinHex">E326840800000000</field>
+        </object>
+    </add>
+
+    <edit modded="1" id="0xE326840800000000">
+        <field name="Fun2" type="Int64">-1</field>
+    </edit>
 </root>

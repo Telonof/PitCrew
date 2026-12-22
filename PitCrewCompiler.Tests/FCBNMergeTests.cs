@@ -110,6 +110,25 @@ public class FCBNMergeTests
             Assert.Fail();
     }
 
+    //Does obj with id 142878435 exist with Fun2 and 3.
+    [Test]
+    public void AddTest4()
+    {
+        BinaryObject? obj = ObjExistsWithID(142878435);
+        if (obj == null)
+        {
+            Assert.Fail();
+            return;
+        }
+
+        bool exists = obj.Fields.ContainsKey(0xfea865ef) && obj.Fields.ContainsKey(0x89af5579);
+
+        if (exists)
+            Assert.Pass();
+        else
+            Assert.Fail();
+    }
+
     //See if Value has a modified number, Value2 exists and has lowpri's value, and Coeff is gone.
     [Test]
     public void EditTest1()

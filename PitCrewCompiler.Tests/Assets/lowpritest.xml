@@ -18,4 +18,15 @@
     <edit depth="82498:0:0:0:0:0">
         <field name="Value2" type="Float32">0.5</field>
     </edit>
+
+    <!--test empty adds (this should not add at all, addtest3 should fail if it does)-->
+    <add depth="root">
+        <object name="Entity">
+            <field name="ID" type="BinHex">E326840800000000</field>
+        </object>
+    </add>
+
+    <edit modded="1" id="0xE326840800000000">
+        <field name="Fun3" type="Int64">-1</field>
+    </edit>
 </root>
