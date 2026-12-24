@@ -188,8 +188,10 @@ namespace PitCrewCommon.Utilities
 
                     using (var input = File.OpenRead(pendingEntry.FullPath))
                     {
-                        Big.EntryCompression.Compress(fat.Platform, ref entry, input, compress, output);
-                        output.Seek(output.Position.Align(16), SeekOrigin.Begin);
+                        EntryCompression.Compress(fat.Platform, ref entry, input, compress, output);
+                        output.Seek((Platform)packagePlatform == Platform.X360
+                                ? output.Position
+                                : output.Position.Align(16), SeekOrigin.Begin);
                     }
 
                     fat.Entries.Add(entry);
