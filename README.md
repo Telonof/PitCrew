@@ -2,7 +2,7 @@
 
 PitCrew is a simple mod loader for the game "The Crew" and "The Crew 2" written in C#. 
 
-Requires .NET Runtime 8.X found [here](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+Requires .NET Runtime 11.X found [here](https://dotnet.microsoft.com/en-us/download/dotnet/11.0)
 
 Uses the Avalonia UI Framework.
 
