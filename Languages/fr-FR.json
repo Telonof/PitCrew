@@ -24,6 +24,9 @@
     "filelist.filepath": "Chemin du fichier",
     "filelist.priority": "Priorité",
     
+	"variables.name": "Nom de la variable",
+    "variables.value": "Valeur de la variable",
+	
     "conflictbox.default": "Ajoutez votre jeu dans l'onglet Instances.\nDouble Cliquez sur le jeu dans la liste pour le sélectionner.",
     "conflictbox.no-mods": "Ajoutez vos mods en faisant glisser et en déposant les fichiers zip dans la case en surbrillance bleue.\nOr En cliquant sur mods -> Importer",
     "conflictbox.no-conflicts": "N'oubliez pas de cliquer sur Compiler pour appliquer vos mods au jeu.",
