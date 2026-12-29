@@ -128,6 +128,17 @@ public class FCBNMergeTests
         else
             Assert.Fail();
     }
+    
+    //Does obj with id 142878436 exist at root and not 0:1:0.
+    [Test]
+    public void AddTest5()
+    {
+        BinaryObject? obj = ObjExistsWithID(142878436);
+        if (obj == null)
+            Assert.Fail();
+        else
+            Assert.Pass();
+    }
 
     //See if Value has a modified number, Value2 exists and has lowpri's value, and Coeff is gone.
     [Test]

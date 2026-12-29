@@ -121,4 +121,17 @@
     <edit modded="1" id="0xE326840800000000">
         <field name="Fun2" type="Int64">-1</field>
     </edit>
+    
+    <!--Test for specific entity add-->
+    <add depth="1:0">
+        <object name="Fun3">
+            <field name="ID" type="BinHex">E426840800000000</field>
+        </object>
+    </add>
+    
+    <add depth="root">
+        <object name="Entity">
+            <field name="ID" type="BinHex">E426840800000000</field>
+        </object>
+    </add>
 </root>
